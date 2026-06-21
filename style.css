@@ -1,0 +1,246 @@
+/* ==========================================================================
+   ОБЩИЕ СТИЛИ СТРАНИЦЫ (В стиле сайтов Майнкрафт-блогеров)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    /* Легкая пиксельная сетка на фоне, как на скриншотах Компота */
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* ==========================================================================
+   ШАПКА САЙТА (HEADER)
+   ========================================================================== */
+.header-banner {
+    background: linear-gradient(90deg, #ff5858 0%, #f857a6 100%);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 32px;
+    color: white;
+    text-shadow: 3px 3px 0px #000;
+    letter-spacing: 2px;
+}
+
+/* Синяя круглая кнопка меню в правом углу */
+.menu-btn {
+    width: 44px;
+    height: 44px;
+    background-color: #4edded;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+    transition: transform 0.2s ease;
+}
+
+.menu-btn:hover {
+    transform: scale(1.05);
+}
+
+.menu-btn span {
+    width: 22px;
+    height: 3px;
+    background-color: #ff5858;
+    margin: 2.5px 0;
+    display: block;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   ОСНОВНОЙ КОНТЕНТ (GRID / FLEX LAYOUT)
+   ========================================================================== */
+.main-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.content-col {
+    flex: 1.2;
+}
+
+.image-col {
+    flex: 0.8;
+    text-align: center;
+}
+
+/* ==========================================================================
+   ТИПОГРАФИКА И ТЕКСТ
+   ========================================================================== */
+/* Пиксельный синий заголовок */
+.pixel-title {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 36px;
+    color: #007acc;
+    line-height: 1.3;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+}
+
+.bio-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 22px;
+}
+
+/* ==========================================================================
+   ОФОРМЛЕНИЕ ПЕРСОНАЖА (ИЗОБРАЖЕНИЕ НАКЛЗА)
+   ========================================================================== */
+.character-wrapper {
+    position: relative;
+    display: inline-block;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+/* Эффект легкого покачивания при наведении на персонажа */
+.character-wrapper:hover {
+    transform: translateY(-5px);
+}
+
+.character-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 480px;
+    display: block;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   ЛЕГЕНДАРНАЯ СЕРАЯ КНОПКА-ТУМБЛЕР В СТИЛЕ MINECRAFT
+   ========================================================================== */
+.mc-button-container {
+    margin-top: 40px;
+}
+
+.mc-button {
+    display: inline-block;
+    min-width: 380px;
+    padding: 16px 24px;
+    background: #5c5c5c;
+    /* Объемные границы как в оригинальном интерфейсе игры */
+    border-top: 4px solid #8b8b8b;
+    border-left: 4px solid #8b8b8b;
+    border-bottom: 4px solid #373737;
+    border-right: 4px solid #373737;
+    color: #e0e0e0;
+    /* Тень под пиксельным текстом */
+    text-shadow: 2px 2px 0px #2a2a2a;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 22px;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #1a1a1a;
+    position: relative;
+    transition: background 0.1s, color 0.1s, box-shadow 0.1s, transform 0.1s;
+}
+
+/* Эффект наведения мышки */
+.mc-button:hover {
+    background: #6c6c6c;
+    color: #ffffff;
+    border-top: 4px solid #9b9b9b;
+    border-left: 4px solid #9b9b9b;
+    border-bottom: 4px solid #474747;
+    border-right: 4px solid #474747;
+}
+
+/* Эффект полного клика/нажатия (кнопка уходит вниз) */
+.mc-button:active {
+    border-top: 4px solid #373737;
+    border-left: 4px solid #373737;
+    border-bottom: 4px solid #8b8b8b;
+    border-right: 4px solid #8b8b8b;
+    transform: translateY(4px);
+    box-shadow: 0 2px 0px #1a1a1a;
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ ДЛЯ СМАРТФОНОВ И ПЛАНШЕТОВ (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .pixel-title {
+        font-size: 30px;
+    }
+    .bio-text {
+        font-size: 17px;
+    }
+    .mc-button {
+        min-width: 320px;
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column-reverse; /* Картинка на мобилках будет сверху текста */
+        gap: 30px;
+        margin: 30px auto;
+    }
+    
+    .header-banner {
+        padding: 0 20px;
+        height: 70px;
+    }
+    
+    .logo {
+        font-size: 26px;
+    }
+
+    .pixel-title {
+        font-size: 26px;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .bio-text {
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .mc-button-container {
+        text-align: center;
+    }
+
+    .mc-button {
+        width: 100%;
+        max-width: 400px;
+        min-width: unset;
+    }
+}
